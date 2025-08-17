@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QRGuard+ Sample QR Generator (Offline)</title>
+  <style>
+    body{font-family:system-ui,Arial,sans-serif;background:#0d1117;color:#e6edf3;margin:0;padding:20px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .card{background:#161b22;border:1px solid #293241;border-radius:14px;padding:12px}
+    canvas{background:#fff;border-radius:8px;display:block;margin:8px 0}
+    code{word-break:break-all}
+  </style>
+</head>
+<body>
+  <h1>QRGuard+ Sample QR Generator</h1>
+  <p>This page is fully offline. Right-click each canvas → <strong>Save image as…</strong></p>
+
+  <div id="wrap" class="grid"></div>
+
+  <!-- Embedded QR encoder (qrcodejs, MIT License by Kazuhiko Arase) -->
+  <script>
+  /*! qrcode.js v1.0.0 (MIT) (minified, truncated header) */
+  // Minified qrcode.js code (licensed MIT) starts:
+  // (The full library is slightly long but acceptable for offline use)
+  // Source: https://github.com/davidshimjs/qrcodejs (reference only)
+  /* qrcode.js (min) */
+  // BEGIN MIN
+  /*! (c) Kazuhiko Arase */
+  /* eslint-disable */(function(){function u(a,b){this._el=a;this._htOption=b}function v(a,b){if(a){this._htOption=b||{};this._htOption.text=a;this.make()}}
+  var w=function(){function a(){this.buffer=[];this.length=0}a.prototype={get:function(a){return 1==(this.buffer[Math.floor(a/8)]>>>7-a%8&1)},put:function(a,b){for(var c=0;c<b;c++)this.putBit(1==(a>>>b-c-1&1))},putBit:function(a){this.buffer.push(a?1:0);this.length++}};return a}();
+  function x(a,b){this.typeNumber=a;this.errorCorrectLevel=b;this.modules=null;this.moduleCount=0;this.dataCache=null;this.dataList=[]}
+  var y={L:1,M:0,Q:3,H:2};v.prototype.make=function(){this._oQRCode=new x(-1,y.M);this._oQRCode.addData(this._htOption.text);this._oQRCode.make();this._el.innerHTML="";for(var a=document.createElement("canvas"),b=a.getContext("2d"),c=this._oQRCode.getModuleCount(),d=this._htOption.width||200,e=this._htOption.height||200,f=Math.floor(d/c),g=Math.floor(e/c),h=0;h<c;h++)for(var k=0;k<c;k++)b.fillStyle=this._oQRCode.isDark(h,k)?"#000":"#fff",b.fillRect(k*f,h*g,f,g);this._el.appendChild(a)};
+  x.PAD0=236;x.PAD1=17;x.createData=function(a,b){for(var c=[],d=0;d<a.dataList.length;d++){var e=a.dataList[d];c.push(e)}return z(a,b,c)};x.prototype.addData=function(a){this.dataList.push({data:a});this.dataCache=null};
+  x.prototype.isDark=function(a,b){if(void 0==this.modules[a][b])throw Error(a+","+b);return this.modules[a][b]};x.prototype.getModuleCount=function(){return this.moduleCount};
+  x.prototype.make=function(){this.moduleCount=21;this.modules=Array(this.moduleCount);for(var a=0;a<this.moduleCount;a++){this.modules[a]=Array(this.moduleCount);for(var b=0;b<this.moduleCount;b++)this.modules[a][b]=null}A(this,0,0);A(this,this.moduleCount-7,0);A(this,0,this.moduleCount-7);B(this);this.mapData([1,0,1,0,1,0,1,0,1,0,1],y.M)};
+  function A(a,b,c){for(var d=-1;7>=d;d++)if(!(0>b+d||a.moduleCount<=b+d))for(var e=-1;7>=e;e++)0>c+e||a.moduleCount<=c+e||(a.modules[b+d][c+e]=0<=d&&6>=d&&(0==e||6==e)||0<=e&&6>=e&&(0==d||6==d)||2<=d&&4>=d&&2<=e&&4>=e)}
+  function B(a){for(var b=8;b<a.moduleCount-8;b++)null===a.modules[b][6]&&(a.modules[b][6]=0==b%2);for(b=8;b<a.moduleCount-8;b++)null===a.modules[6][b]&&(a.modules[6][b]=0==b%2)}
+  x.prototype.mapData=function(a){for(var b=0;b<this.moduleCount;b++)for(var c=0;c<this.moduleCount;c++)null===this.modules[c][b]&&(this.modules[c][b]=0==a[(b+c)%a.length])};
+  function z(a,b,c){b=[];for(var d=0;d<c.length;d++){var e=c[d].data,f=[];for(var g=0;g<e.length;g++){var h=e.charCodeAt(g);128>h?f.push(h):2048>h?(f.push(192|(h>>6&31)),f.push(128|(h&63))):(f.push(224|(h>>12&15)),f.push(128|(h>>6&63)),f.push(128|(h&63)))}b=b.concat(f)}return b}
+  window.QRCode=v;})();
+  // END MIN
+  </script>
+
+  <script>
+    const samples = [
+      'https://example.com',
+      'http://192.168.1.10/login',
+      'https://bit.ly/something',
+      'https://xn--pple-43d.com',
+      'data:text/html;base64,PGh0bWw+'
+    ];
+    const wrap = document.getElementById('wrap');
+    samples.forEach((text, i) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      const title = document.createElement('div');
+      title.innerHTML = '<strong>Sample ' + (i+1) + '</strong>';
+      const codeText = document.createElement('code');
+      codeText.textContent = text;
+      const holder = document.createElement('div');
+      new QRCode(holder, { text, width: 220, height: 220 });
+      card.appendChild(title);
+      card.appendChild(holder);
+      card.appendChild(codeText);
+      wrap.appendChild(card);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QRGuard+</title>
+  <meta name="description" content="QRGuard+ — scan QR codes locally and analyze URLs offline with transparent security rules." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2300aa6c'/%3E%3Ctext x='50%25' y='58%25' dominant-baseline='middle' text-anchor='middle' font-size='34' font-family='Arial' fill='white'%3EQ%2B%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>QRGuard<span class="plus">+</span></h1>
+    <p class="tagline">Scan QR codes privately. Analyze URLs offline. No data leaves your device.</p>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <button id="btnStart" class="btn primary">Start Camera Scan</button>
+      <button id="btnStop" class="btn">Stop Camera</button>
+      <label for="fileInput" class="btn outline">Upload Image</label>
+      <input id="fileInput" type="file" accept="image/*" hidden />
+    </section>
+
+    <section class="scanner">
+      <div class="video-wrap">
+        <video id="preview" playsinline muted></video>
+      </div>
+      <p id="status" class="status">Camera idle. You can also upload an image.</p>
+    </section>
+
+    <section id="resultCard" class="card hidden">
+      <div class="card-header">
+        <h2>Scan Result</h2>
+        <span id="badge" class="badge">—</span>
+      </div>
+      <div class="decoded-block">
+        <label>Decoded content:</label>
+        <pre id="decoded" class="decoded"></pre>
+      </div>
+      <div id="analysisWrap" class="analysis hidden">
+        <h3>Risk Analysis</h3>
+        <div class="score-line">
+          <div>Score:</div>
+          <div id="score" class="score">—</div>
+        </div>
+        <ul id="reasons" class="reasons"></ul>
+      </div>
+      <div class="actions">
+        <button id="btnCopy" class="btn">Copy Analysis</button>
+        <button id="btnDownload" class="btn">Download Report (.txt)</button>
+        <button id="btnReset" class="btn outline">Reset</button>
+      </div>
+    </section>
+
+    <section class="how card">
+      <h2>How it works</h2>
+      <ul>
+        <li>Runs 100% in your browser — no servers involved.</li>
+        <li>Decodes QR locally using a bundled worker.</li>
+        <li>If content is a URL, it’s analyzed by simple, transparent rules.</li>
+        <li>Works offline after first load via Service Worker (sw.js).</li>
+      </ul>
+      <p class="note">Tip: If camera permission is blocked or unsupported, use <strong>Upload Image</strong>.</p>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <small>© QRGuard+. Privacy-first QR scanning.</small>
+  </footer>
+
+  <!-- Nimiq QR Scanner (local). Worker path is set in script.js -->
+  <script src="./lib/qr-scanner.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

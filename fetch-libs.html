@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fetch QR Library (One‑click)</title>
+  <style>
+    body{font-family:system-ui,Arial,sans-serif;background:#0d1117;color:#e6edf3;margin:0;padding:24px}
+    .card{max-width:800px;margin:auto;background:#161b22;border:1px solid #293241;border-radius:14px;padding:18px}
+    button{padding:10px 14px;border-radius:12px;border:1px solid #293241;background:#00aa6c;color:#fff;cursor:pointer}
+    pre{white-space:pre-wrap;background:#0f141a;border:1px dashed #293241;padding:12px;border-radius:12px}
+    .muted{color:#9ba3af}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Download Nimiq QR Scanner (Local Copies)</h1>
+    <p>This helper fetches the two required files from the official CDN and triggers downloads so you can place them in <code>/lib</code> locally.</p>
+    <ol>
+      <li>Click <strong>Fetch Files</strong> while online.</li>
+      <li>Two downloads will appear: <code>qr-scanner.min.js</code> and <code>qr-scanner-worker.min.js</code>.</li>
+      <li>Move both files into the <code>lib/</code> folder next to <code>index.html</code>.</li>
+      <li>Reload the app. You're good to go (works offline after first load)!</li>
+    </ol>
+    <button id="fetchBtn">Fetch Files</button>
+    <p class="muted">Sources (for your reference):</p>
+    <pre>https://unpkg.com/qr-scanner@1.4.2/qr-scanner.min.js
+https://unpkg.com/qr-scanner@1.4.2/qr-scanner-worker.min.js</pre>
+    <p id="status" class="muted"></p>
+  </div>
+
+  <script>
+    async function fetchAndDownload(url, filename){
+      const res = await fetch(url);
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      const blob = await res.blob();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(a.href);
+    }
+
+    document.getElementById('fetchBtn').addEventListener('click', async () => {
+      const s = document.getElementById('status');
+      s.textContent = 'Fetching…';
+      try{
+        await fetchAndDownload('https://unpkg.com/qr-scanner@1.4.2/qr-scanner.min.js','qr-scanner.min.js');
+        await fetchAndDownload('https://unpkg.com/qr-scanner@1.4.2/qr-scanner-worker.min.js','qr-scanner-worker.min.js');
+        s.textContent = 'Done! Check your downloads folder and move both files into /lib.';
+      }catch(e){
+        s.textContent = 'Failed: ' + e.message + '. Are you online and is the URL reachable?';
+      }
+    });
+  </script>
+</body>
+</html>
